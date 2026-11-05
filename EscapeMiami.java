@@ -24,18 +24,36 @@ public class EscapeMiami {
     //This reads the player input and determines whether it is valid or not. In a future
     //iteration, a valid input needs to be implemented
     public static void commandReader(String command) {
-        //List of commands: move north, move south, move east, move west, listen, search, grab, use, etc...
-        //
-        if (!command.equals("move north") && !command.equals("move south") && !command.equals("move east") && 
-        !command.equals("move west") && !command.equals("listen") && !command.equals("search") && !command.equals("grab")&&
-        (command.equals("use"))){
+        //List of commands: listen, search, grab, use, etc...
+        
+
+        //Command converted to a lower case string and gets rid of leading/trailing white space
+        command = command.toLowerCase().trim();
+        if (!command.equals("left") && !command.equals("right") &&!command.equals("listen") && !command.equals("search") && !command.equals("grab")&&
+        (command.equals("use")) &&!command.equals("help")){
         
         System.out.println("This command is not in the command list!");
+
+        if(command.equals("help")) {
+            help();
+        }
+
 
 
 
         }
+
+       
     }
+
+     public static void help() {
+            System.out.println("Valid Commands:");
+            System.out.println("Left"); //move left
+            System.out.println("Listen"); //Listen for the ghost
+            System.out.println("Check"); //Check a room/area for items, which can be added to inventory
+
+
+        }
 
 
 }
