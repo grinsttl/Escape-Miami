@@ -1,6 +1,8 @@
 //Camille Meacham
 //This is where I think the implementation of the game should go
 
+import static org.junit.jupiter.api.DynamicTest.stream;
+
 import java.util.Scanner;
 
 public class EscapeMiami {
@@ -96,5 +98,69 @@ public class EscapeMiami {
 
         }
 
+    public void crosswalk() {
+        boolean valid = false;
+        System.out.println("You are in Uptown now. You need to cross the street. Do you wait until all the cars have crossed? Or do you risk it and cross no. Choose foward to cross, and back to wait.");
+        Scanner scanner = new Scanner(System.in);
+        String command = scanner.nextLine();
+        if (!command.toLowerCase().equals("back") && !command.toLowerCase().equals("forward")) {
+            System.out.println("Invalid command");
+        }
+        else {
+            if (command.equals("back")){
+                System.out.println("You wait a moment for all the cars to pass you! You wouldn't want to get ran over! Then you safely cross the street and make it to bagel and deli");
+                this.bagelAndDeli();
 
+            }
+            else {
+            System.out.println("You try to cross quickly, but you are hit by a big truck and  are gravely injured. Turns out the ghost wasn't the only danger! ");
+           // gameOver(); //Will we have a game over method that presents a message
+                        // and/or resets everything
+    
+        }
+    }
 }
+    public void bagelAndDeli() {
+        System.out.println("Finally, You made it to Bagel and Deli! However, there are no employees around. You worked to hard to get here, so you decide to just make a sandwich yourself. Your morals make it so you should give the shop the money before you supplies. You reach into your pcoket to see if you have $10");
+
+        if (this.has10dollars() = true) {
+            System.out.println("You have enough money to make the bagel!");
+            System.out.println("You can put any 3 toppings you want, but remember, you're allergic to onion!");
+           
+            System.out.println("Please choose your first topping: ");
+            Scanner scanner = new Scanner(System.in);
+            String topping1 = scanner.nextLine();
+
+            System.out.println("Please choose your second topping: ");
+            String topping2 = scanner.nextLine();
+
+            System.out.println("Please choose your third topping: ");
+            String topping3 = scanner.nextLine();
+            scanner.close();
+
+            if (topping1.toLowerCase().equals("onion") && topping2.toLowerCase().equals("onion") && topping2.toLowerCase().equals("onion")) {
+                System.out.println("You take one bite of the bagel, but then you realise you put onion on it. You die immediately. GAME OVER!");
+                //GAME OVER SCREEN
+            }
+                else {
+                    System.out.println("You eat your bagel with " +topping1+ ", " +topping2+ "and" +topping3+". It's delicious");
+                    System.out.println("You will the game!");
+                    //Game over screen
+                }
+            }
+        
+        else {
+            System.out.println("You dont have enough money! Back to Uptown it is");
+            //go back to uptown
+        }
+
+        
+    }
+
+
+        
+
+    }
+
+
+
