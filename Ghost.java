@@ -1,44 +1,91 @@
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 // Req 10 - Ghost Choice Tracking
 // Req 12 - Ghost Chase Outside
-// Keeps track of how many wrong choices the player has made.
+// The ghost now lives on the map. After every move the player makes, the ghost
+// takes a turn: it usually steps one spot toward the player (just like the player,
+// it can only use real exits), sometimes wanders, and sometimes teleports.
+// Each time the ghost and the player end up in the same spot that is a "hit".
 public class Ghost {
 
     public static final int MAX_WRONG = 3;
 
+    private static final String START_ROOM = "2nd floor hallway";
+    private static final int TELEPORT_CHANCE = 12; // percent per turn
+    private static final int CHASE_CHANCE = 70;    // percent per turn (of the non-teleport turns)
+
+    // the ghost can't follow you into the deli
+    private static final List<String> BLOCKED = List.of("bagel and deli", "deli counter");
+
     private int wrongChoices;
-    private String hintDirection;
+    private String room;
     private boolean outside;
-    private Random rand;
+    private final Random rand;
 
     public Ghost() {
-        wrongChoices = 0;
-        hintDirection = "";
-        outside = false;
         rand = new Random();
+        reset();
     }
 
-    // pick a new direction for the ghost each time the player enters a new spot
-    // "back" is skipped when there are other choices so the hint points at a real decision
-    public void newRound(ArrayList<String> exits) {
-        ArrayList<String> choices = new ArrayList<>();
-        for (String e : exits) {
-            if (!e.equals("back")) {
-                choices.add(e);
-            }
-        }
-        if (choices.size() == 0) {
-            choices = exits;
+    public String getRoom() {
+        return room;
+    }
+
+    // Called once after each player move. Returns a message if the player should
+    // notice something (teleport), otherwise "".
+    public String takeTurn(GameMap map, String playerRoom) {
+        if (rand.nextInt(100) < TELEPORT_CHANCE) {
+            teleport(map, playerRoom);
+            return "A freezing gust sweeps past you... the ghost just flickered away and reappeared somewhere else!";
         }
 
-        if (choices.size() == 0) {
-            hintDirection = "";
-        } else {
-            int index = rand.nextInt(choices.size());
-            hintDirection = choices.get(index);
+        if (rand.nextInt(100) < CHASE_CHANCE) {
+            List<String> path = map.pathDirections(room, playerRoom, BLOCKED);
+            if (path != null && !path.isEmpty()) {
+                room = map.destination(room, path.get(0));
+                return "";
+            }
         }
+        wander(map);
+        return "";
+    }
+
+    // one random step through a real exit
+    private void wander(GameMap map) {
+        ArrayList<String> options = new ArrayList<>();
+        for (String dir : map.exitsOf(room)) {
+            if (!BLOCKED.contains(map.destination(room, dir))) {
+                options.add(dir);
+            }
+        }
+        if (!options.isEmpty()) {
+            room = map.destination(room, options.get(rand.nextInt(options.size())));
+        }
+    }
+
+    // jump to any random spot (not the player's, not the deli)
+    private void teleport(GameMap map, String playerRoom) {
+        ArrayList<String> options = new ArrayList<>();
+        for (String r : map.allRoomNames()) {
+            if (!BLOCKED.contains(r) && !r.equals(playerRoom) && !r.equals(room)) {
+                options.add(r);
+            }
+        }
+        if (!options.isEmpty()) {
+            room = options.get(rand.nextInt(options.size()));
+        }
+    }
+
+    // after a hit the ghost is thrown somewhere else so the player gets a chance to run
+    public void teleportAway(GameMap map, String playerRoom) {
+        teleport(map, playerRoom);
+    }
+
+    // the ghost and the player ended up in the same spot
+    public void hit() {
+        wrongChoices++;
     }
 
     // Req 12 - call this with gameMap.isOutside() each turn so the ghost follows the player out
@@ -48,20 +95,6 @@ public class Ghost {
 
     public boolean isOutside() {
         return outside;
-    }
-
-    // used by the listen command
-    public String getHintDirection() {
-        return hintDirection;
-    }
-
-    // returns true if the player picked the direction the ghost is in
-    public boolean checkChoice(String direction) {
-        if (direction.equalsIgnoreCase(hintDirection)) {
-            wrongChoices++;
-            return true;
-        }
-        return false;
     }
 
     public int getWrongChoices() {
@@ -102,7 +135,7 @@ public class Ghost {
 
     public void reset() {
         wrongChoices = 0;
-        hintDirection = "";
+        room = START_ROOM;
         outside = false;
     }
 }

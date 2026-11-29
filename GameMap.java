@@ -1,4 +1,9 @@
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 
@@ -168,6 +173,57 @@ public class GameMap {
         addExit("bagel and deli", "forward", "deli counter");
 
         addExit("deli counter", "back", "bagel and deli");
+    }
+
+
+    // ---- helpers so the ghost can move around the map like the player ----
+
+    public ArrayList<String> allRoomNames() {
+        return new ArrayList<>(rooms.keySet());
+    }
+
+    public ArrayList<String> exitsOf(String room) {
+        return new ArrayList<>(rooms.get(room).exits.keySet());
+    }
+
+    public String destination(String room, String direction) {
+        return rooms.get(room).exits.get(direction);
+    }
+
+    // shortest list of directions from one room to another (BFS), never entering a blocked room.
+    // returns an empty list if from == to, or null if there is no way there.
+    public List<String> pathDirections(String from, String to, List<String> blocked) {
+        if (from.equals(to)) {
+            return new ArrayList<>();
+        }
+        ArrayDeque<String> queue = new ArrayDeque<>();
+        java.util.HashMap<String, String> cameFrom = new java.util.HashMap<>();
+        java.util.HashMap<String, String> viaDir = new java.util.HashMap<>();
+        Set<String> seen = new HashSet<>();
+        queue.add(from);
+        seen.add(from);
+        while (!queue.isEmpty()) {
+            String cur = queue.poll();
+            for (java.util.Map.Entry<String, String> e : rooms.get(cur).exits.entrySet()) {
+                String next = e.getValue();
+                if (seen.contains(next) || blocked.contains(next)) {
+                    continue;
+                }
+                seen.add(next);
+                cameFrom.put(next, cur);
+                viaDir.put(next, e.getKey());
+                if (next.equals(to)) {
+                    ArrayList<String> path = new ArrayList<>();
+                    for (String r = to; !r.equals(from); r = cameFrom.get(r)) {
+                        path.add(viaDir.get(r));
+                    }
+                    Collections.reverse(path);
+                    return path;
+                }
+                queue.add(next);
+            }
+        }
+        return null;
     }
 
     public String getCurrentRoom() {

@@ -12,7 +12,7 @@ public class PlayerMovement {
 		
 		if (map.validatemove(direction)) {
 			System.out.println("You moved " + direction + ".");
-			System.out.println(map.getDescription());
+			// (description is printed by Game so the dark/spotlight rule can be applied)
 			
 			return true;
 		}
