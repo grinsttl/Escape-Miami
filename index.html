@@ -1,0 +1,113 @@
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <!-- Browser tab title -->
+    <title>Escape Miami</title>
+
+    <!-- Connect CSS file -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!--
+        HOME SCREEN
+
+        This is the first thing players see.
+        It introduces the game before gameplay starts.
+    -->
+    <div id="home">
+
+        <h1 class="title">
+            ESCAPE MIAMI
+        </h1>
+
+        <h2 class="subtitle">
+            The Ghost of Peabody Hall
+        </h2>
+
+        <!-- Game images -->
+        <div class="image-container">
+
+            <img
+                src="peabody.jpg"
+                class="game-image"
+                alt="Peabody Hall">
+
+            <img
+                src="Bagel&Deli.jpg"
+                class="game-image"
+                alt="Bagel and Deli">
+
+        </div>
+
+        <!-- Story description -->
+        <div class="description">
+
+            <p>
+                Escape Miami is a text-based horror adventure.
+            </p>
+
+            <p>
+                Trapped inside Peabody Hall,
+                your goal is to restore power,
+                avoid the ghost,
+                and make it safely to Bagel & Deli.
+            </p>
+
+        </div>
+
+        <!-- Start Game button -->
+        <button onclick="showGame()">
+
+            Start Adventure
+
+        </button>
+
+    </div>
+
+    <!--
+        GAME SCREEN
+
+        Hidden until Start Adventure is clicked.
+    -->
+    <div id="game">
+
+        <h2>
+            Enter your name
+        </h2>
+
+        <input
+            type="text"
+            id="playerName">
+
+        <button onclick="beginAdventure()">
+            Begin
+        </button>
+
+        <!-- Where game text appears -->
+        <div id="output"></div>
+
+        <!-- Command input -->
+        <input
+            id="commandInput"
+            type="text"
+            placeholder="Enter command">
+
+        <button onclick="processCommand()">
+            Submit
+        </button>
+
+    </div>
+
+    <!-- Connect JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

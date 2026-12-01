@@ -1,0 +1,158 @@
+
+/*
+    General page styling
+*/
+
+body{
+
+    background:#050505;
+
+    color:white;
+
+    text-align:center;
+
+    font-family:Georgia, serif;
+
+    margin:20px;
+
+}
+
+/*
+    Main title
+*/
+
+.title{
+
+    color:#00ff88;
+
+    font-size:60px;
+
+    text-shadow:
+        0 0 10px #00ff88,
+        0 0 20px #00ff88;
+
+}
+
+/*
+    Subtitle
+*/
+
+.subtitle{
+
+    margin-bottom:30px;
+
+}
+
+/*
+    Holds the two images
+*/
+
+.image-container{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:30px;
+
+    margin-bottom:20px;
+
+}
+
+/*
+    Makes images same size
+*/
+
+.game-image{
+
+    width:450px;
+
+    height:300px;
+
+    object-fit:cover;
+
+    border:4px solid #444;
+
+    box-shadow:0px 0px 20px black;
+
+}
+
+/*
+    Story description
+*/
+
+.description{
+
+    width:70%;
+
+    margin:auto;
+
+    font-size:20px;
+
+    line-height:1.6;
+
+    margin-bottom:30px;
+
+}
+
+/*
+    Start button
+*/
+
+button{
+
+    background:#00aa66;
+
+    color:white;
+
+    border:none;
+
+    padding:12px 30px;
+
+    font-size:18px;
+
+    border-radius:10px;
+
+}
+
+button:hover{
+
+    background:#00ff88;
+
+    color:black;
+
+    cursor:pointer;
+
+}
+
+/*
+    Game screen hidden initially
+*/
+
+#game{
+
+    display:none;
+
+}
+
+/*
+    Game output box
+*/
+
+#output{
+
+    width:80%;
+
+    min-height:250px;
+
+    margin:20px auto;
+
+    padding:15px;
+
+    text-align:left;
+
+    border:1px solid #444;
+
+    background:#111;
+
+}
