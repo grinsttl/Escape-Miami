@@ -12,6 +12,11 @@ https://morelat.github.io/Escape-Miami-Final-/
 Original Team Repository
 https://github.com/grinsttl/Escape-Miami
 
+
+Getting Started
+See GETTING_STARTED.md for installation and gameplay information.
+
+
 About the Game
 Escape Miami is a text-based horror adventure created for CSE 201 at Miami University.
 The game is set inside Peabody Hall, where players must navigate the dark hallways, avoid a mysterious ghost, restore power, and survive long enough to reach Bagel & Deli.
